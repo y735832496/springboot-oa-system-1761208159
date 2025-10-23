@@ -1,0 +1,267 @@
+import com.example.springboot_oa_system.employee.Employee;
+import com.example.springboot_oa_system.employee.EmployeeService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/employees")
+public class EmployeeController {
+
+    @Autowired
+    private EmployeeService employeeService;
+
+    @GetMapping
+    public List<Employee> getAllEmployees() {
+        return employeeService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public Employee getEmployeeById(@PathVariable Long id) {
+        return employeeService.findById(id);
+    }
+
+    @PostMapping
+    public Employee createEmployee(@RequestBody Employee employee) {
+        return employeeService.save(employee);
+    }
+
+    @PutMapping("/{id}")
+    public Employee updateEmployee(@PathVariable Long id, @RequestBody Employee employee) {
+        return employeeService.update(id, employee);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteEmployee(@PathVariable Long id) {
+        employeeService.delete(id);
+    }
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/PerformanceAppraisalController.java
+package com.example.springboot_oa_system.performance;
+
+import com.example.springboot_oa_system.performance.PerformanceAppraisal;
+import com.example.springboot_oa_system.performance.PerformanceAppraisalService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/performance")
+public class PerformanceAppraisalController {
+
+    @Autowired
+    private PerformanceAppraisalService performanceAppraisalService;
+
+    @GetMapping
+    public List<PerformanceAppraisal> getAllAppraisals() {
+        return performanceAppraisalService.findAll();
+    }
+
+    @GetMapping("/{id}")
+    public PerformanceAppraisal getAppraisalById(@PathVariable Long id) {
+        return performanceAppraisalService.findById(id);
+    }
+
+    @PostMapping
+    public PerformanceAppraisal createAppraisal(@RequestBody PerformanceAppraisal appraisal) {
+        return performanceAppraisalService.save(appraisal);
+    }
+
+    @PutMapping("/{id}")
+    public PerformanceAppraisal updateAppraisal(@PathVariable Long id, @RequestBody PerformanceAppraisal appraisal) {
+        return performanceAppraisalService.update(id, appraisal);
+    }
+
+    @DeleteMapping("/{id}")
+    public void deleteAppraisal(@PathVariable Long id) {
+        performanceAppraisalService.delete(id);
+    }
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/LeaveController.java
+package com.example.springboot_oa_system.leave;
+
+import com.example.springboot_oa_system.leave.Leave;
+import com.example.springboot_oa_system.leave.LeaveService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/leave")
+public class LeaveController {
+
+    @Autowired
+    private LeaveService leaveService;
+
+    @GetMapping
+    public List<Leave> getAllLeaves() {
+        return leaveService.findAll();
+    }
+
+    @PostMapping
+    public Leave applyLeave(@RequestBody Leave leave) {
+        return leaveService.apply(leave);
+    }
+
+    @PutMapping("/{id}")
+    public Leave approveLeave(@PathVariable Long id, @RequestBody Leave leave) {
+        return leaveService.approve(id, leave);
+    }
+
+    @DeleteMapping("/{id}")
+    public void cancelLeave(@PathVariable Long id) {
+        leaveService.cancel(id);
+    }
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/EmployeeService.java
+package com.example.springboot_oa_system.employee;
+
+import java.util.List;
+
+public interface EmployeeService {
+    List<Employee> findAll();
+    Employee findById(Long id);
+    Employee save(Employee employee);
+    Employee update(Long id, Employee employee);
+    void delete(Long id);
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/PerformanceAppraisalService.java
+package com.example.springboot_oa_system.performance;
+
+import java.util.List;
+
+public interface PerformanceAppraisalService {
+    List<PerformanceAppraisal> findAll();
+    PerformanceAppraisal findById(Long id);
+    PerformanceAppraisal save(PerformanceAppraisal appraisal);
+    PerformanceAppraisal update(Long id, PerformanceAppraisal appraisal);
+    void delete(Long id);
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/LeaveService.java
+package com.example.springboot_oa_system.leave;
+
+import com.example.springboot_oa_system.leave.Leave;
+
+public interface LeaveService {
+    List<Leave> findAll();
+    Leave apply(Leave leave);
+    Leave approve(Long id, Leave leave);
+    void cancel(Long id);
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/EmployeeRepository.java
+package com.example.springboot_oa_system.employee;
+
+import com.example.springboot_oa_system.employee.Employee;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface EmployeeRepository extends JpaRepository<Employee, Long> {
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/PerformanceAppraisalRepository.java
+package com.example.springboot_oa_system.performance;
+
+import com.example.springboot_oa_system.performance.PerformanceAppraisal;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PerformanceAppraisalRepository extends JpaRepository<PerformanceAppraisal, Long> {
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/LeaveRepository.java
+package com.example.springboot_oa_system.leave;
+
+import com.example.springboot_oa_system.leave.Leave;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface LeaveRepository extends JpaRepository<Leave, Long> {
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/SecurityConfig.java
+package com.example.springboot_oa_system;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.authentication.builders.AuthenticationManagerBuilder;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig extends WebSecurityConfigurerAdapter {
+
+    @Bean
+    public BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+    @Override
+    protected void configure(HttpSecurity http) throws Exception {
+        http
+            .authorizeRequests()
+            .anyRequest().authenticated()
+            .and()
+            .formLogin()
+            .and()
+            .httpBasic();
+    }
+
+    @Override
+    protected void configure(AuthenticationManagerBuilder auth) throws Exception {
+        auth.inMemoryAuthentication()
+            .withUser("admin")
+            .password(passwordEncoder().encode("admin"))
+            .roles("ADMIN");
+    }
+}
+
+
+
+// src/main/java/com/example/springboot_oa_system/ApplicationRunner.java
+package com.example.springboot_oa_system;
+
+import com.example.springboot_oa_system.employee.EmployeeService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ApplicationRunner implements ApplicationRunner {
+
+    @Autowired
+    private EmployeeService employeeService;
+
+    @Override
+    public void run(ApplicationArguments args) {
+        // Initialize or update annual leave on January 1st
+        employeeService.updateAnnualLeave();
+    }
+}
